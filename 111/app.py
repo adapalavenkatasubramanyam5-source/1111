@@ -10,22 +10,14 @@ ROOM_TEMPLATES = [
     {"type":"Deluxe","size":"36 m²","image":"https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1200&q=85","images":["https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"],"description":"A calm garden hideaway for slow mornings and restorative evenings.","facilities":["Garden terrace","Queen bed","Rain shower","Breakfast included"]},
     {"type":"Classic","size":"30 m²","image":"https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85","images":["https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1200&q=85"],"description":"Natural textures and a restful king bed make an inviting island base.","facilities":["King bed","Work desk","Rain shower","Garden view"]},
 ]
-PHOTO_SETS = [
-    ["photo-1600607687939-ce8a6c25118c", "photo-1611892440504-42a792e24d32", "photo-1617104678098-de229db51175"],
-    ["photo-1617104678098-de229db51175", "photo-1600210492486-724fe5c67fb0", "photo-1618221195710-dd6b41faaea6"],
-    ["photo-1618221195710-dd6b41faaea6", "photo-1600607687939-ce8a6c25118c", "photo-1600210492486-724fe5c67fb0"],
+ROOM_PHOTO_SETS = [
+    ["photo-1600210492486-724fe5c67fb0", "photo-1611892440504-42a792e24d32", "photo-1519046904884-53103b34b206"],
+    ["photo-1617104678098-de229db51175", "photo-1600607687939-ce8a6c25118c", "photo-1571896349842-33c89424de2d"],
+    ["photo-1618221195710-dd6b41faaea6", "photo-1611892440504-42a792e24d32", "photo-1519046904884-53103b34b206"],
+    ["photo-1600607687939-ce8a6c25118c", "photo-1617104678098-de229db51175", "photo-1571896349842-33c89424de2d"],
+    ["photo-1611892440504-42a792e24d32", "photo-1600210492486-724fe5c67fb0", "photo-1519046904884-53103b34b206"],
+    ["photo-1617104678098-de229db51175", "photo-1618221195710-dd6b41faaea6", "photo-1571896349842-33c89424de2d"],
 ]
-for index, room_template in enumerate(ROOM_TEMPLATES):
-    room_template["images"] = [f"https://images.unsplash.com/{photo}?auto=format&fit=crop&w=1500&q=90" for photo in PHOTO_SETS[index]]
-    room_template["image"] = room_template["images"][0]
-PHOTO_SETS = [
-    ["photo-1600607687939-ce8a6c25118c", "photo-1611892440504-42a792e24d32", "photo-1617104678098-de229db51175"],
-    ["photo-1617104678098-de229db51175", "photo-1600210492486-724fe5c67fb0", "photo-1618221195710-dd6b41faaea6"],
-    ["photo-1618221195710-dd6b41faaea6", "photo-1600607687939-ce8a6c25118c", "photo-1600210492486-724fe5c67fb0"],
-]
-for index, room_template in enumerate(ROOM_TEMPLATES):
-    room_template["images"] = [f"https://images.unsplash.com/{photo}?auto=format&fit=crop&w=1500&q=90" for photo in PHOTO_SETS[index]]
-    room_template["image"] = room_template["images"][0]
 ROOMS = []
 for floor in range(1, 7):
     for slot in range(1, 6):
@@ -36,6 +28,10 @@ for floor in range(1, 7):
         original = round(price * 1.15 / 500) * 500
         room = dict(template)
         room.update({"id":f"room-{room_number}","name":f"Floor {floor} {template['type']} Room {room_number}","price":price,"original_price":original,"capacity":5,"floor":floor,"room_number":room_number,"ac":"AC" if slot % 2 else "Non-AC","tag":f"Save {round((original-price)*100/original)}% · {'Premium' if premium else 'Great value'}"})
+        photo_set = ROOM_PHOTO_SETS[(floor + slot - 2) % len(ROOM_PHOTO_SETS)]
+        gallery_urls = [f"https://images.unsplash.com/{photo}?auto=format&fit=crop&w=1500&q=90" for photo in photo_set]
+        room["images"] = gallery_urls
+        room["image"] = gallery_urls[0]
         ROOMS.append(room)
 
 @app.route('/')
